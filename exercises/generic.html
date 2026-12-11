@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <!--
+        Save this file in your project-folder:
+
+        project-folder/
+        ├── index.html        ← this file
+        └── assets/
+            ├── img/          ← images:  src="assets/img/..."
+            └── videos/       ← videos:  src="assets/videos/..."
+
+        The sample images and videos in the generators load from lunevedy.com,
+        so they work wherever this file is saved. Paths to your own images and
+        videos start with assets/, so they only work when this file sits
+        directly inside your project-folder.
+    -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Harry Potter | Four Magical Book Adventures</title>
+
+    <meta name="description" content="Explore four enchanting Harry Potter books by J.K. Rowling, from Hogwarts to the Triwizard Tournament.">
+
+    <!-- Preload the hero image so it appears as soon as possible -->
+    <link rel="preload" as="image" href="https://lunevedy.com/v2/assets/img/hero-image.jpg">
+
+    <!-- Google Fonts: Cinzel for magical, storybook headings and EB Garamond for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (include once per page) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!--
+        All the page's CSS goes in this one style element.
+        Paste each block type's CSS once, even if you use that block type several times.
+    -->
+    <style type="text/tailwindcss">
+
+        /* Paste CSS styles here */
+
+        /* ===== Hero ===== */
+
+@layer components {
+
+    /* Layers, bottom to top:
+       1. image or poster   2. video   3. tinted overlay   4. headings */
+
+    .hero {
+        @apply relative isolate flex w-full items-center justify-center overflow-hidden px-6 py-16 md:px-12 md:py-20;
+    }
+
+    .hero-content {
+        @apply relative z-30 w-full max-w-5xl;
+    }
+
+    .hero-centre {
+        text-align: center;
+    }
+
+    .hero-centre .hero-content {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-min-height {
+        @apply min-h-[480px] md:min-h-[85vh];
+    }
+
+    .hero h1 {
+        @apply text-4xl font-normal leading-tight tracking-tight text-shadow-lg/30 md:text-6xl;
+        font-family: 'Cinzel', serif;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .hero h2 {
+        @apply mt-6 text-lg font-normal leading-relaxed text-shadow-lg/30 md:text-2xl;
+        font-family: 'EB Garamond', serif;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    /* Image background */
+    .hero-image {
+        @apply absolute inset-0 z-0 bg-cover bg-center bg-no-repeat;
+        background-image: url("https://lunevedy.com/v2/assets/img/hero-image.jpg");
+    }
+
+    /* Video background: the poster shows until the video plays */
+    .hero-poster {
+        @apply absolute inset-0 z-0 bg-cover bg-center bg-no-repeat;
+        background-image: url("https://lunevedy.com/v2/assets/videos/hero-poster.jpg");
+    }
+
+    .hero-video {
+        @apply pointer-events-none absolute inset-0 z-10 h-full w-full object-cover object-center opacity-0 transition-opacity duration-200 motion-reduce:transition-none;
+    }
+
+    .hero-video.is-playing {
+        @apply opacity-100;
+    }
+
+    /* Tinted overlay */
+    .hero-overlay {
+        @apply pointer-events-none absolute inset-0 z-20;
+        background: linear-gradient(135deg, rgba(30, 18, 74, 0.82), rgba(12, 74, 110, 0.48));
+    }
+
+    /* Badge: a short label above the H1. Its shape and colours
+       are classes in the HTML. */
+    .hero-badge {
+        @apply mb-6 inline-block px-3 py-1.5 text-sm font-normal;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    /* Buttons: links styled as buttons */
+    .hero-buttons {
+        @apply mt-10 flex flex-wrap gap-4 md:gap-x-6;
+    }
+
+    .hero-centre .hero-buttons {
+        @apply justify-center;
+    }
+
+    .hero-button {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+    }
+
+    .hero-button-secondary {
+        @apply bg-transparent;
+    }
+
+    /* Optional icon after the button text */
+    .hero-button-icon {
+        @apply size-5 shrink-0 transition-transform duration-200;
+    }
+
+    /* Arrows nudge in their direction on hover */
+    .hero-button:hover .hero-icon-nudge-right {
+        @apply motion-safe:translate-x-0.75;
+    }
+
+    .hero-button:hover .hero-icon-nudge-up-right {
+        @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+    }
+
+    /* Text animations: the H2 and buttons start slightly after the H1. */
+
+    .hero-animate-from-bottom .hero-badge,
+    .hero-animate-from-bottom h1,
+    .hero-animate-from-bottom h2,
+    .hero-animate-from-bottom .hero-buttons {
+        animation: hero-from-bottom 0.8s ease-out both;
+    }
+
+    .hero-animate-from-left .hero-badge,
+    .hero-animate-from-left h1,
+    .hero-animate-from-left h2,
+    .hero-animate-from-left .hero-buttons {
+        animation: hero-from-left 0.8s ease-out both;
+    }
+
+    .hero-animate-from-right .hero-badge,
+    .hero-animate-from-right h1,
+    .hero-animate-from-right h2,
+    .hero-animate-from-right .hero-buttons {
+        animation: hero-from-right 0.8s ease-out both;
+    }
+
+    .hero-animate-fade .hero-badge,
+    .hero-animate-fade h1,
+    .hero-animate-fade h2,
+    .hero-animate-fade .hero-buttons {
+        animation: hero-fade 1s ease-out both;
+    }
+
+    .hero-animate-scale .hero-badge,
+    .hero-animate-scale h1,
+    .hero-animate-scale h2,
+    .hero-animate-scale .hero-buttons {
+        animation: hero-scale 0.8s ease-out both;
+    }
+
+    .hero[class*="hero-animate-"] h2 {
+        animation-delay: 0.15s;
+    }
+
+    .hero[class*="hero-animate-"] .hero-buttons {
+        animation-delay: 0.3s;
+    }
+
+    /* Respect visitors who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+        .hero .hero-badge,
+        .hero h1,
+        .hero h2,
+        .hero .hero-buttons {
+            animation: none !important;
+        }
+    }
+
+}
+
+@keyframes hero-from-bottom {
+    from { opacity: 0; transform: translateY(1.5rem); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes hero-from-left {
+    from { opacity: 0; transform: translateX(-2rem); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes hero-from-right {
+    from { opacity: 0; transform: translateX(2rem); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes hero-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes hero-scale {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ===== One-column section ===== */
+
+@layer components {
+
+    .one-col {
+        @apply w-full px-6 py-16 md:px-12 md:py-24;
+        background-color: #f4edd9;
+    }
+
+    /* Single column, at most 90ch wide (about 900px at 18px text)
+       from the md breakpoint. ch scales with the text size. */
+    .one-col-content {
+        @apply mx-auto w-full text-lg md:max-w-[90ch];
+    }
+
+    .one-col-centre {
+        @apply text-center;
+    }
+
+    .one-col h2 {
+        @apply text-3xl md:text-4xl font-normal leading-tight tracking-tight;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .one-col p {
+        @apply mt-5 leading-relaxed;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .one-col h2 + p {
+        @apply mt-3;
+    }
+
+    /* Image: fills the column and scales down */
+    .one-col-image {
+        @apply mt-6 block h-auto w-full;
+    }
+
+    .one-col-image + p {
+        @apply mt-6;
+    }
+
+    /* Whatever comes first starts at the top */
+    .one-col-content > :first-child {
+        @apply mt-0;
+    }
+
+    /* Link: underlined in both states; its colours are classes in the HTML.
+       Thickness and offset are in em, so they scale with the text. */
+    .one-col-link {
+        @apply underline decoration-[length:0.11em] underline-offset-[0.3em] transition-colors;
+        color: #92400e;
+    }
+
+    .one-col-link:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+}
+
+/* ===== Split section ===== */
+
+@layer components {
+
+    .split {
+        @apply w-full px-6 py-16 md:px-12 md:py-24;
+    }
+
+    /* Two columns from lg (1024px): text and image side by side,
+       vertically centred. Below lg they stack, image first. */
+    .split-grid {
+        @apply mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16;
+    }
+
+    /* Text column. In the HTML the text comes first (logical reading
+       order); CSS order controls where the image appears. */
+    .split-text {
+        @apply w-full text-lg;
+    }
+
+    .split-media {
+        @apply order-first lg:order-none;
+    }
+
+    /* "Image on left": add split-reverse to the section */
+    .split-reverse .split-media {
+        @apply lg:order-first;
+    }
+
+    .split h2 {
+        @apply text-3xl md:text-4xl font-normal leading-tight tracking-tight;
+        font-family: 'Cinzel', serif;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .split p {
+        @apply mt-5 leading-relaxed;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .split h2 + p {
+        @apply mt-3;
+    }
+
+    /* Whatever comes first starts at the top */
+    .split-text > :first-child {
+        @apply mt-0;
+    }
+
+    /* Book covers retain their portrait proportions and sit centred in the column */
+    .split-image {
+        @apply mx-auto block h-auto w-full max-w-sm;
+    }
+
+    /* "Image fills column": add split-fill to the section. The image
+       runs edge to edge and is cropped to fit (object-cover); the text
+       keeps its padding. On phones the image sits on top at 4:3. */
+    .split-fill {
+        @apply p-0 md:p-0;
+    }
+
+    .split-fill .split-grid {
+        @apply max-w-none items-stretch gap-0 lg:min-h-[480px] lg:gap-0;
+    }
+
+    .split-fill .split-text {
+        @apply max-w-xl self-center justify-self-center px-6 py-16 md:px-12 md:py-20 lg:px-16;
+    }
+
+    .split-fill .split-media {
+        @apply relative aspect-[4/3] lg:aspect-auto;
+    }
+
+    .split-fill .split-image {
+        @apply absolute inset-0 h-full w-full object-cover;
+    }
+
+    /* Link: underlined in both states; its colours are classes in the HTML.
+       Thickness and offset are in em, so they scale with the text. */
+    .split-link {
+        @apply underline decoration-[length:0.11em] underline-offset-[0.3em] transition-colors;
+    }
+
+    .split-link:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+    /* Button: a link styled as a button; its shape and colours
+       are classes in the HTML. */
+    .split-buttons {
+        @apply mt-8 flex flex-wrap gap-4;
+    }
+
+    .split-button {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+    }
+
+    /* Optional icon after the button text */
+    .split-button-icon {
+        @apply size-5 shrink-0 transition-transform duration-200;
+    }
+
+    /* Arrows nudge in their direction on hover */
+    .split-button:hover .split-icon-nudge-right {
+        @apply motion-safe:translate-x-0.75;
+    }
+
+    .split-button:hover .split-icon-nudge-up-right {
+        @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+    }
+
+}
+
+body {
+    font-family: 'EB Garamond', serif;
+}
+
+#philosopher {
+    background: linear-gradient(135deg, #4a1112, #24140f);
+}
+
+#philosopher h2,
+#philosopher p {
+    color: #fff7df;
+}
+
+#chamber {
+    background-color: #dcebdd;
+}
+
+#chamber h2 {
+    color: #14532d;
+}
+
+#chamber p {
+    color: #1f2937;
+}
+
+#prisoner {
+    background: linear-gradient(135deg, #172033, #3f4c61);
+}
+
+#prisoner h2,
+#prisoner p {
+    color: #f2f4f7;
+}
+
+#goblet {
+    background: linear-gradient(135deg, #7a2e1f, #c18a2b);
+}
+
+#goblet h2,
+#goblet p {
+    color: #fff8e7;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <!-- Navigation will go here later -->
+    </nav>
+
+    <!--
+       <!-- Hero -->
+<header class="hero hero-min-height">
+    <div class="hero-image" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+        <h1 class="font-bold text-white tracking-[-0.050em]">Four Books of Magic</h1>
+        <h2 class="text-white tracking-[-0.025em]">Discover unforgettable adventures from J.K. Rowling's Harry Potter series.</h2>
+        <div class="hero-buttons">
+            <a href="#philosopher" class="hero-button rounded-lg border-amber-300 bg-amber-300 text-slate-950 hover:border-amber-200 hover:bg-amber-200">Explore the books</a>
+            <a href="#chamber" class="hero-button hero-button-secondary rounded-lg border-amber-300 text-amber-100 hover:border-amber-100 hover:text-white">Meet the story</a>
+        </div>
+    </div>
+</header>
+
+
+
+    <main>
+
+        <!--
+            2. SECTIONS
+            Paste section blocks here, in the order you want them.
+            Sections use h2 headings; cards inside them use h3.
+        -->
+
+        <!-- One-column section -->
+        <section class="one-col one-col-centre">
+            <div class="one-col-content">
+                <p class="text-slate-800 text-2xl">Harry Potter enters a world of friendship, courage and mystery. Follow him through four remarkable adventures filled with <a href="#philosopher" class="one-col-link hover:text-amber-950">magic and wonder</a>, as he discovers Hogwarts and confronts dangers that grow darker with every year.</p>
+            </div>
+        </section>
+
+        <!-- Split section -->
+        <section id="philosopher" class="split split-reverse">
+            <div class="split-grid">
+
+                <div class="split-text">
+                    <h2 class="text-white font-bold">Harry Potter and the Philosopher's Stone</h2>
+                    <p class="text-white">Harry learns that he is a wizard and begins his first year at Hogwarts. Alongside Ron and Hermione, he explores a school of spells while uncovering the secret of a powerful stone and confronting a familiar enemy.</p>
+                </div>
+
+                <div class="split-media">
+                    <img class="split-image" src="https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg?default=false" alt="Cover of Harry Potter and the Philosopher's Stone" width="600" height="900" loading="lazy" decoding="async">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Split section -->
+        <section id="chamber" class="split">
+            <div class="split-grid">
+
+                <div class="split-text">
+                    <h2 class="text-black font-bold">Harry Potter and the Chamber of Secrets</h2>
+                    <p class="text-black">A hidden chamber has been opened at Hogwarts, and strange attacks leave the school in fear. Harry, Ron and Hermione follow clues through the castle to discover the truth behind the chamber and its terrifying creature.</p>
+                </div>
+
+                <div class="split-media">
+                    <img class="split-image" src="https://covers.openlibrary.org/b/isbn/9780747538493-L.jpg?default=false" alt="Cover of Harry Potter and the Chamber of Secrets" width="600" height="900" loading="lazy" decoding="async">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Split section -->
+        <section id="prisoner" class="split split-reverse">
+            <div class="split-grid">
+
+                <div class="split-text">
+                    <h2 class="text-white font-bold">Harry Potter and the Prisoner of Azkaban</h2>
+                    <p class="text-white">A dangerous prisoner has escaped from Azkaban and appears to be hunting Harry. As secrets about Sirius Black and Harry's parents come to light, Harry discovers that appearances can be deceptive and friendship can change a fate.</p>
+                </div>
+
+                <div class="split-media">
+                    <img class="split-image" src="https://covers.openlibrary.org/b/isbn/9780747542155-L.jpg?default=false" alt="Cover of Harry Potter and the Prisoner of Azkaban" width="600" height="900" loading="lazy" decoding="async">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Split section -->
+        <section id="goblet" class="split">
+            <div class="split-grid">
+
+                <div class="split-text">
+                    <h2 class="text-black font-bold">Harry Potter and the Goblet of Fire</h2>
+                    <p class="text-black">Harry is unexpectedly entered into the dangerous Triwizard Tournament. He faces magical trials, tests his courage and begins to understand that Voldemort is preparing to return while the wizarding world remains divided.</p>
+                </div>
+
+                <div class="split-media">
+                    <img class="split-image" src="https://covers.openlibrary.org/b/isbn/9780747546245-L.jpg?default=false" alt="Cover of Harry Potter and the Goblet of Fire" width="600" height="900" loading="lazy" decoding="async">
+                </div>
+
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <!-- Footer content will go here later -->
+    </footer>
+
+</body>
+</html>

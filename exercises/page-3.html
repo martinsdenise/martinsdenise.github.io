@@ -1,100 +1,85 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web Page with Sections</title>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Page with Sections</title>
     <meta name="description" content="A sample web page with multiple sections.">
-</head>
-
-    <link rel="stylesheet" href="assets/css/global.css">
-
-    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/favicons/apple-touch-icon.png">    
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicons/favicon-32x32.png">    
-    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicons/favicon-16x16.png">    
-    <link rel="manifest" href="../assets/img/favicons/site.webmanifest">
-
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
-        
+        body { @apply font-serif text-blue-200; }
+
         header {
             @apply pt-8 px-[9%] pb-[42px] md:py-[3%] md:px-[20%];
         }
 
-        section {   
+        header h1 {
+            @apply text-6xl md:text-9xl mb-10 font-bold text-blue-800;
+        }
+
+        /* Style h2 in header, but not in sections */
+        header h2 {
+            @apply text-3xl md:text-5xl italic text-blue-800;
+        }
+
+        section {
             @apply pt-8 px-[9%] pb-[42px] md:py-[3%] md:px-[20%];
         }
 
-        section h2 {   
-            @apply mt-8;
+        /* Style h2 in sections, but not in header */
+        section h2 {
+            @apply mt-8 mb-2 text-2xl md:text-4xl font-bold tracking-tight font-bold text-blue-800;
         }
 
-        section h3 {   
-            @apply mt-6;
+        section p {
+            @apply mb-4 text-lg md:text-2xl leading-10 text-blue-800;
         }
-
-        section p {   
-            @apply mb-4;
-        }
-    </style>   
-    
+    </style>
+</head>
 <body>
-
     <header>
-        <h1><b>Big heading</b>.</h1>
-        <h2><b><i>Smaller sub-heading</i></b>.</h2>
+        <h1>Big heading</h1>
+        <h2>Smaller sub-heading</h2>
     </header>
+
     <main>
         <section>
-            <h2><b>Smaller Heading</b>.</h2>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Minima exercitationem, fuga doloribus sequi sint eveniet nobis nulla obcaecati quibusdam quae, quia aliquam mollitia ea vel ullam dolores natus in quisquam?</p>
-        </section>
-            
-        <section>
-            <h2><b>Smaller Heading</b></h2>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eos cum sint debitis dignissimos, aperiam earum quae iure? Eos nobis, ad quos illum, corporis voluptatibus dolorem itaque iusto quidem sint vero.</p>
+            <h2>Section One</h2>
+            <p>This is the first section of my sample web page.</p>
+            <p>Each section groups related information together.</p>
         </section>
 
         <section>
-            <h2><b>Smaller Heading</b></h2>
-            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Similique, sequi reiciendis delectus mollitia aliquid exercitationem minima molestias suscipit. Quibusdam expedita qui autem unde consequuntur porro nulla voluptatem error delectus quis?</p>
+            <h2>Section Two</h2>
+            <p>This is the second section of my sample web page.</p>
+            <p>Headings help readers find the information they need.</p>
         </section>
 
         <section>
-            <h2><b>Smaller Heading</b></h2>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Minima exercitationem, fuga doloribus sequi sint eveniet nobis nulla obcaecati quibusdam quae, quia aliquam mollitia ea vel ullam dolores natus in quisquam?</p>
+            <h2>Section Three</h2>
+            <p>This is the third section of my sample web page.</p>
+            <p>Paragraphs divide text into smaller blocks.</p>
         </section>
 
         <section>
-            <h2><b>Smaller Heading</b></h2>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quae, vitae. Unde voluptatem distinctio minus
-            quisquam vero perferendis accusamus in debitis aut! Perspiciatis, deleniti saepe. Quidem vel eveniet minima
-            quia quae!</p>
+            <h2>Section Four</h2>
+            <p>This is the fourth section of my sample web page.</p>
+            <p>Semantic HTML describes the purpose of the content.</p>
         </section>
 
         <section>
-            <h2><b>Smaller Heading</b></h2>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Minima exercitationem, fuga doloribus sequi sint eveniet nobis nulla obcaecati quibusdam quae, quia aliquam mollitia ea vel ullam dolores natus in quisquam?</p>
+            <h2>Section Five</h2>
+            <p>This is the fifth section of my sample web page.</p>
+            <p>The main element contains the primary page content.</p>
         </section>
 
         <section>
-            <h2><b>Smaller Heading</b></h2>    
-            <p>Lorem12 ipsum, dolor sit amet consectetur adipisicing elit. Quae, vitae. Unde voluptatem distinctio minus
-            quisquam vero perferendis accusamus in debitis aut! Perspiciatis, deleniti saepe. Quidem vel eveniet minima
-            quia quae!</p>
-
-            <a target="_blank" href="page-4.html" >Go to Page 4</a>
+            <h2>Section Six</h2>
+            <p>This is the sixth section of my sample web page.</p>
+            <p>This link takes you back to the home page.</p>
             <p><a href="../index.html">Back to Home page</a></p>
         </section>
-
-            
-    
     </main>
-
-    </body>
-    
-    </html>
-    
-    
+</body>
+</html>
